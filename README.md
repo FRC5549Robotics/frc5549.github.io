@@ -14,6 +14,8 @@ converter and raw scrape are historical artifacts kept on the
 - `assets/css/site.css`, `assets/js/site.js` — styling, mobile menu, countdown
 - `assets/images/`, `assets/downloads/` — only referenced, deduplicated files
 - `.nojekyll` and `favicon.ico` — GitHub Pages and default-icon support
+- `404.html` — custom not-found page
+- `check_site.py` — stdlib validator for links, structure, and contrast
 
 Generated pages already have one `<h1>`, a meta description, and non-filename
 alt text — keep those when editing by hand.
@@ -43,6 +45,9 @@ GitHub republishes automatically. No Jekyll or Actions workflow is needed.
 2. Edit `index.html`, `<slug>/index.html`, or files under `assets/`.
 3. Preview with `python3 -m http.server 8000` and open `http://localhost:8000/`.
 4. `git add . && git commit -m "Describe the change" && git push`
+
+Run `python3 check_site.py` before pushing. A GitHub Action runs the same check
+on pushes and pull requests to `main`; it does not build or publish the site.
 
 Use relative paths: `assets/...` from the home page and `../assets/...` from a
 page folder.
