@@ -1,0 +1,290 @@
+:root {
+  /* WCAG AA on white (>= 4.5:1) and with white text on the button. */
+  --green: #4f8000;
+  --green-dark: #3d6300;
+  --ink: #272727;
+  --muted: #666;
+  --line: #e3e6df;
+  --bg: #fff;
+  --max: 1120px;
+  /* The original theme used Proxima Nova + Montserrat via Typekit.  These
+     local stacks keep the same geometric feel without external fonts. */
+  --font-display: "proxima-nova", "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", sans-serif;
+  --font-text: "Montserrat", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--green-dark); }
+a:hover { color: var(--green); }
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--ink);
+  color: #fff;
+  padding: .6rem 1rem;
+  z-index: 100;
+}
+.skip-link:focus, .skip-link:focus-visible { left: 0; }
+
+:focus-visible {
+  outline: 3px solid var(--green-dark);
+  outline-offset: 2px;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.header-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: .5rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 68px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+  margin-right: auto;
+}
+.brand img { width: 44px; height: 44px; object-fit: contain; }
+.brand span span { display: block; font-size: .72rem; font-weight: 500; color: var(--muted); }
+
+.nav-toggle {
+  display: none;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 6px;
+  padding: .45rem .8rem;
+  font: inherit;
+  cursor: pointer;
+}
+.site-nav > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.site-nav li { position: relative; }
+.site-nav a, .site-nav summary {
+  display: block;
+  padding: .35rem .1rem;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.site-nav a:hover, .site-nav a[aria-current="page"], .site-nav summary:hover { color: var(--green-dark); }
+.site-nav details > ul {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 100%;
+  min-width: 15rem;
+  padding: .4rem 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 22px rgb(0 0 0 / 10%);
+  list-style: none;
+  z-index: 30;
+}
+.site-nav details[open] > ul { display: block; }
+.site-nav details > ul a { padding: .3rem 1rem; white-space: normal; }
+.site-nav summary::after { content: " \25be"; font-size: .7em; }
+
+.hero {
+  background: var(--ink);
+  color: #fff;
+  overflow: hidden;
+}
+.hero img { width: 100%; max-height: 420px; object-fit: cover; opacity: .6; }
+.hero-text {
+  max-width: 956px;
+  margin: -7rem auto 0;
+  padding: 0 1.25rem 3rem;
+  position: relative;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 2px 18px rgb(0 0 0 / 55%);
+}
+.hero-text p { margin: .4rem auto; }
+/* letter-spacing adds a trailing gap after the last glyph, which makes
+   centered text look shifted left.  Matching padding-left cancels it. */
+.hero-text .welcome {
+  --tracking: .32em;
+  font-family: var(--font-text);
+  font-size: 1.15rem;
+  letter-spacing: var(--tracking);
+  padding-left: var(--tracking);
+}
+.hero-text .banner-title {
+  --tracking: .12em;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: var(--tracking);
+  padding-left: var(--tracking);
+  text-transform: uppercase;
+}
+.hero-text .banner-subtitle {
+  --tracking: .34em;
+  font-family: var(--font-text);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking);
+  padding-left: var(--tracking);
+}
+.hero.no-image .hero-text { margin: 0 auto; padding: 4rem 1.25rem 3.5rem; }
+
+main { max-width: var(--max); margin: 0 auto; padding: 2.5rem 1.25rem 4rem; min-height: 55vh; }
+.page-content > :first-child { margin-top: 0; }
+.page-content h1, .page-content h2 { line-height: 1.25; }
+.page-content h2 { margin-top: 2rem; }
+.page-content img { margin: 1rem auto; border-radius: 3px; }
+/* Several sponsor/logo images are white with a transparent background, so
+   the original site placed them on black.  An opaque photo simply covers it. */
+.page-content figure { margin: 1.5rem 0; text-align: center; background: #000; }
+.page-content figcaption { font-size: .85rem; color: #ccc; }
+
+.button {
+  display: inline-block;
+  background: var(--green);
+  color: #fff;
+  border-radius: 4px;
+  padding: .55rem 1.1rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+.button:hover { background: var(--green-dark); color: #fff; }
+
+.countdown {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fafbf8;
+  text-align: center;
+}
+.countdown h2 { margin: 0 0 1rem; }
+.countdown-units {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem 2rem;
+}
+.countdown-unit { display: flex; flex-direction: column; min-width: 4.5rem; }
+.countdown-unit strong {
+  color: var(--green-dark);
+  font-size: 2.4rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.countdown-label {
+  color: var(--muted);
+  font-size: .78rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.countdown-date { margin: 1rem 0 0; color: var(--muted); font-size: .9rem; }
+.countdown.is-finished strong { color: var(--ink); }
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem 2rem;
+  margin: 1.5rem 0;
+}
+.columns.columns-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.columns.columns-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.column > :first-child { margin-top: 0; }
+.column img { width: 100%; }
+/* The four home-page feature tiles should have equally sized image areas. */
+.columns-4 figure { margin: 0 0 1.25rem; aspect-ratio: 1; background: #000; }
+.columns-4 figure img {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+  display: block;
+}
+
+.download { font-weight: 600; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: .75rem;
+  margin: 1.5rem 0;
+}
+.gallery-item { display: block; overflow: hidden; border-radius: 3px; }
+.gallery-item img { width: 100%; height: 200px; object-fit: cover; background: #eee; }
+
+.post { padding: 1.5rem 0 2rem; border-bottom: 1px solid var(--line); }
+.post:last-child { border-bottom: 0; }
+.post-date { color: var(--muted); font-size: .9rem; margin-top: 0; }
+
+.video-embed { max-width: 100%; margin: 1.5rem auto; }
+.video-embed iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; }
+
+.site-footer { border-top: 1px solid var(--line); background: #fafbf8; }
+.footer-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 1.8rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 2rem;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+@media (max-width: 820px) {
+  /* Without JavaScript the menu stays visible; with JavaScript it collapses. */
+  .site-nav { display: block; width: 100%; }
+  .js .nav-toggle { display: block; }
+  .js .site-nav { display: none; }
+  .js .site-nav.is-open { display: block; }
+  .site-nav > ul { display: block; }
+  .site-nav details > ul { position: static; box-shadow: none; border: 0; padding-left: 1rem; }
+  .header-inner { flex-wrap: wrap; }
+  .hero-text { margin-top: -3rem; padding-bottom: 2rem; }
+  .hero-text .banner-title { --tracking: .08em; font-size: clamp(1.9rem, 9vw, 2.8rem); }
+  .hero-text .welcome, .hero-text .banner-subtitle { --tracking: .18em; }
+  .columns, .columns.columns-3, .columns.columns-4 { grid-template-columns: 1fr; }
+}
