@@ -1,0 +1,14 @@
+# Python helper (check_site.py) artifacts
+__pycache__/
+*.py[cod]
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# Local preview / virtualenv
+.venv/
+venv/
