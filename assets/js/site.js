@@ -33,6 +33,17 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  /* Keep the dropdown menus mutually exclusive; without JS they stay independent. */
+  var menus = document.querySelectorAll('.site-nav details');
+  menus.forEach(function (menu) {
+    menu.addEventListener('toggle', function () {
+      if (!menu.open) return;
+      menus.forEach(function (other) {
+        if (other !== menu) other.open = false;
+      });
+    });
+  });
+
   document.querySelectorAll('.countdown[data-deadline]').forEach(function (timer) {
     var deadline = Number(timer.getAttribute('data-deadline')) * 1000;
     if (!deadline) return;
