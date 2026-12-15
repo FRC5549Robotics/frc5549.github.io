@@ -13,7 +13,27 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <script src="assets/js/site.js" defer></script>
 <link rel="stylesheet" href="assets/css/home.css">
-<script defer src="assets/js/home.js"></script>
+<style>
+.stage img, .stage[data-step] img { transition:none; transform-origin:50% 50%!important; }
+#arena{height:325svh;background:#090e0e}
+.viewport{height:100svh;position:sticky;top:0;overflow:hidden;background:radial-gradient(ellipse at 47% 45%,#253432,transparent 65%),linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:auto,48px 48px,48px 48px}
+.viewport canvas{width:100%;height:100%;display:block;pointer-events:none}
+.fieldhead,.fieldcopy,.fieldnav{position:absolute;left:6vw;right:6vw;display:flex;align-items:center;justify-content:space-between}
+.fieldhead{top:5%;font:bold 14px Arial}
+.fieldcopy{bottom:11%;align-items:flex-start;flex-direction:column;pointer-events:none}
+.viewport:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 58%,#080c0dfc 93%);pointer-events:none}
+#arena .fieldcopy h2{font-size:clamp(32px,4vw,74px);margin:0 0 10px}
+#arena .fieldcopy p{margin:0;max-width:62ch;font-size:clamp(14px,1.2vw,20px)}
+.fieldhead,.fieldcopy,.fieldnav{z-index:1}
+.fieldnav{bottom:3%;gap:6px;justify-content:start}
+.fieldnav button{background:#131b18;color:white;border:1px solid #425149;padding:12px 18px;border-radius:4px;font:bold 14px Arial;cursor:pointer}
+.fieldnav button[aria-pressed=true]{background:var(--green);color:#090e0e}
+.fieldnav button:hover{border-color:var(--green)}
+@media(max-width:650px),(max-height:650px){.fieldhead{font-size:12px}.fieldhead small{font-size:9px;gap:4px}.fieldhead small:before{width:12px}.fieldnav button{flex:1;padding:12px 0;font-size:12px}.fieldcopy{bottom:calc(5% + 44px)}}
+@media(max-height:500px){#arena .fieldcopy p{display:none}.fieldhead{top:3%}}
+
+</style>
+<script defer src="field-tour.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -31,7 +51,7 @@
       <small>FIRST Robotics Competition &nbsp; / &nbsp; 5549</small>
       <h1>Gryphon<br><em>Robotics</em></h1>
       <p>We’re the student-run robotics team at George C. Marshall High School in Falls Church, Virginia.</p>
-      <a href="#solaris" class="cta">Explore Solaris <b>↓</b></a>
+      <a href="#arena" class="cta">Explore the field <b>↓</b></a>
       <a href="#team" class="link">Meet the team ↘</a>
     </div>
     <a class="tag" href="robots/2026-solaris/">＋ &nbsp; Solaris &nbsp; / &nbsp; 2026 ↗</a>
@@ -42,6 +62,14 @@
     <div><strong>3rd seed</strong>Newton Division · Houston</div>
     <div><strong>9–1</strong>Newton qualification record</div>
   </section>
+  <section id="arena" aria-label="Interactive REBUILT field tour" data-model="field-model.dat">
+<div class="viewport">
+<canvas aria-label="3D model of the 2026 competition field"></canvas>
+<div class="fieldhead"><small>2026 REBUILT &nbsp; / &nbsp; Field tour</small><a href="#solaris">Skip to Solaris ↓</a></div>
+<div class="fieldcopy"><h2>Field overview</h2><p>Loading the field…</p></div>
+<div class="fieldnav"><button>01 Field</button><button>02 Fuel</button><button>03 Hub</button><button>04 Tower</button></div>
+</div></section>
+
   <section id="solaris" aria-label="Explore Solaris">
     <div class="stage">
       <img src="assets/images/ZC3_0463.jpg" alt="Green rollers below the netted fuel hopper on Solaris">
@@ -75,4 +103,50 @@
 <span>Gryphon Robotics &middot; George C. Marshall High School</span>
 <span>Fairfax County Public Schools is a tax-exempt, nonprofit organization &middot; <a href="mailto:firstteam5549@gmail.com">Contact us</a></span>
 </div></footer>
+<script>
+// Move the crop continuously between the centers of the three chapters.
+(() => {
+  const stage = document.querySelector('.stage');
+  const photo = stage.querySelector('img');
+  const chapters = [...document.querySelectorAll('.story article')];
+  const links = [...stage.querySelectorAll('.controls a')];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame, previous, position;
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(render);
+  }
+  function render(now) {
+    frame = 0;
+    const bounds = stage.getBoundingClientRect();
+    if (bounds.top > innerHeight || bounds.bottom < 0) return;
+    const middle = (innerHeight + (matchMedia('(max-width:850px)').matches ? bounds.height : 0)) / 2;
+    const centers = chapters.map(el => {
+      const box = el.getBoundingClientRect();
+      return box.top + box.height / 2;
+    });
+    const n = centers[1] > middle ? 0 : 1;
+    const target = n + Math.max(0, Math.min(1, (middle - centers[n]) / (centers[n+1] - centers[n])));
+    if (position === undefined || reduced.matches) position = target;
+    else position += (target-position) * (1-Math.exp(-Math.min(now-previous,80)/85));
+    previous = now;
+    if (Math.abs(target-position) > .0005) schedule();
+    else position = target;
+    const active = Math.round(position);
+    if (stage.dataset.step !== String(active)) {
+      stage.dataset.step = active;
+      links.forEach((link,i) => i === active ? link.setAttribute('aria-current','step') : link.removeAttribute('aria-current'));
+    }
+    const i = position < 1 ? 0 : 1;
+    const s = position-i, t = s*s*(3-2*s);
+    const mix = values => values[i]*(1-t) + values[i+1]*t;
+    const zoom = mix([1.85,1.6,1]);
+    photo.style.transform = 'translate3d('+mix([0,-3,0])+'%,'+mix([3.4,24,0])+'%,0) scale('+zoom+')';
+  }
+  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('resize',schedule);
+  reduced.addEventListener('change',schedule);
+  schedule();
+})();
+
+</script>
 </body></html>
