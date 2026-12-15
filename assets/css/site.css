@@ -254,6 +254,20 @@ main { max-width: var(--max); margin: 0 auto; padding: 2.5rem 1.25rem 4rem; min-
 .gallery-item { display: block; overflow: hidden; border-radius: 3px; }
 .gallery-item img { width: 100%; height: 200px; object-fit: cover; background: #eee; }
 
+/* Lightbox overlay (progressive enhancement; plain links work without it) */
+.lightbox { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; }
+.lightbox::backdrop { background: rgb(0 0 0 / 85%); }
+.lightbox img {
+  max-width: min(92vw, 1600px); max-height: 78vh;
+  width: auto; height: auto; margin: 0 auto; border-radius: 4px;
+}
+.lightbox-controls { display: flex; justify-content: center; gap: .5rem; padding: .75rem 0 0; }
+.lightbox-controls button {
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+  border-radius: 6px; padding: .45rem .9rem; font: inherit; cursor: pointer;
+}
+.lightbox-controls button:hover { color: var(--green-dark); }
+
 .post { padding: 1.5rem 0 2rem; border-bottom: 1px solid var(--line); }
 .post:last-child { border-bottom: 0; }
 .post-date { color: var(--muted); font-size: .9rem; margin-top: 0; }
@@ -287,4 +301,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 2.5rem 1.25rem 4rem; min-
   .hero-text .banner-title { --tracking: .08em; font-size: clamp(1.9rem, 9vw, 2.8rem); }
   .hero-text .welcome, .hero-text .banner-subtitle { --tracking: .18em; }
   .columns, .columns.columns-3, .columns.columns-4 { grid-template-columns: 1fr; }
+  .lightbox img { max-height: 68vh; }
+  .lightbox-controls button { padding: .6rem 1rem; } /* larger touch targets */
+  .lightbox-controls { flex-wrap: wrap; }
 }
