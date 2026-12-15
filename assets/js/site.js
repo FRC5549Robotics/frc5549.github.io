@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (target && target.closest && target.closest('a, button')) setNavOpen(false);
     });
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 820) { setNavOpen(false); closeMenus(); }
+      if (window.innerWidth > 1020) { setNavOpen(false); closeMenus(); }
     });
   }
 
@@ -84,8 +84,8 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
 
-    tick();
     var interval = window.setInterval(tick, 1000);
+    tick();
   });
 
   /* Gallery lightbox: clicking a thumbnail opens the full-size photo in a
