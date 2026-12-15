@@ -32,6 +32,16 @@
 @media(max-width:650px),(max-height:650px){.fieldhead{font-size:12px}.fieldhead small{font-size:9px;gap:4px}.fieldhead small:before{width:12px}.fieldnav button{flex:1;padding:12px 0;font-size:12px}.fieldcopy{bottom:calc(5% + 44px)}}
 @media(max-height:500px){#arena .fieldcopy p{display:none}.fieldhead{top:3%}}
 
+
+.stage{background:radial-gradient(ellipse at center,#24312d,transparent 68%),linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px),#0b1010;background-size:auto,40px 40px,40px 40px,auto}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage.ready img{visibility:hidden}
+.stage .model-label{position:absolute;top:4%;left:5%;right:5%;display:flex;justify-content:space-between;align-items:center;font:bold 13px Arial;text-shadow:0 1px 4px black}
+.stage img{transform:none!important}
+.stage .controls{border:1px solid #445549;border-radius:6px;overflow:hidden;bottom:4%;font-size:clamp(10px,.84vw,13px);letter-spacing:0}
+.stage .controls a{padding:14px clamp(6px,1vw,16px)}
+#solaris h2{font-size:clamp(32px,4.6vw,84px);text-wrap:balance}
+@media(max-width:850px){#solaris h2{font-size:clamp(30px,9vw,56px)}.stage .controls{bottom:6px}.stage .model-label{top:3%}}
 </style>
 <script defer src="field-tour.js"></script>
 </head>
@@ -41,7 +51,7 @@
 <a class="brand" href="./"><img src="assets/images/gryphons-1500w.png" alt="" width="44" height="44"><span>Gryphon Robotics<span>FRC Team 5549</span></span></a>
 <button class="nav-toggle" type="button" aria-label="Toggle main menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
 <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-<ul><li><a href="./" aria-current="page">Home</a></li><li><details><summary>About Us</summary><ul><li><a href="join/">Join 5549</a></li><li><a href="resources/">Resources</a></li><li><a href="leadership/2026-2027-leadership/">2026-2027 Leadership</a></li><li><a href="leadership/2025-2026-leadership/">2025-2026 Leadership</a></li><li><a href="leadership/2024-2025-leadership/">2024-2025 Leadership</a></li><li><a href="leadership/2023-2024-leadership/">2023-2024 Leadership</a></li><li><a href="leadership/2022-2023-leadership/">2022-2023 Leadership</a></li><li><a href="leadership/2021-2022-leadership/">2021-2022 Leadership</a></li><li><a href="leadership/2020-2021-leadership/">2020-2021 Leadership</a></li><li><a href="leadership/2019-2020-team/">2019-2020 Leadership</a></li><li><a href="leadership/2018-2019-leadership/">2018-2019 Leadership</a></li><li><a href="leadership/2017-2018-team/">2017-2018 Team</a></li></ul></details></li><li><details><summary>Our Robots</summary><ul><li><a href="robots/2026-solaris/">2026 - Solaris</a></li><li><a href="robots/2025-scylla/">2025 - Scylla</a></li><li><a href="robots/2024-siren/">2024 - Siren</a></li><li><a href="robots/selqet/">2023 - Selqet</a></li><li><a href="robots/2022-pandora/">2022 - Pandora</a></li><li><a href="robots/2021-game-design/">2021 - Game Design</a></li><li><a href="robots/2020-manticore/">2020 - Manticore</a></li><li><a href="robots/gemini/">2019 - Gemini</a></li><li><a href="robots/toothpick/">2018 - Señor Toothpick</a></li><li><a href="robots/guillotine/">2018 - Guillotine</a></li><li><a href="robots/kraken/">2017 - Kraken</a></li><li><a href="robots/lady-guinevere/">2016 - Lady Guinevere</a></li><li><a href="robots/cassie/">2015 - Cassie</a></li></ul></details></li><li><details><summary>Gallery</summary><ul><li><a href="gallery/2025-2026/">2025-2026</a></li><li><a href="gallery/2024-2025/">2024-2025</a></li><li><a href="gallery/2023-2024/">2023-2024</a></li><li><a href="gallery/2022-2023/">2022-2023</a></li><li><a href="gallery/2019-2020/">2019-2020</a></li><li><a href="gallery/2018-2019/">2018-2019</a></li><li><a href="gallery/2017-2018/">2017-2018</a></li><li><a href="gallery/2016-2017/">2016-2017</a></li><li><a href="gallery/animations/">Animations</a></li></ul></details></li><li><details><summary>News</summary><ul><li><a href="news/cri2025/">Chesapeake Robotics Icebreaker (2025)</a></li><li><a href="news/cunningham-park-steam-night/">Cunningham Park STEAM Night</a></li><li><a href="news/bunnybots-2024/">Bunnybots (2024)</a></li><li><a href="news/first-global/">FIRST Global</a></li><li><a href="news/bupper-bots/">Bupper Bots</a></li><li><a href="news/steam-outreach-lessons/">STEAM Outreach Lessons</a></li></ul></details></li><li><a href="contact/">Contact Us</a></li></ul>
+<ul><li><a href="./" aria-current="page">Home</a></li><li><details><summary>About Us</summary><ul><li><a href="join/">Join 5549</a></li><li><a href="resources/">Resources</a></li><li><a href="leadership/2026-2027-leadership/">2026–2027 Leadership</a></li><li><a href="leadership/2025-2026-leadership/">2025–2026 Leadership</a></li><li><a href="leadership/2024-2025-leadership/">2024–2025 Leadership</a></li><li><a href="leadership/2023-2024-leadership/">2023–2024 Leadership</a></li><li><a href="leadership/2022-2023-leadership/">2022–2023 Leadership</a></li><li><a href="leadership/2021-2022-leadership/">2021–2022 Leadership</a></li><li><a href="leadership/2020-2021-leadership/">2020–2021 Leadership</a></li><li><a href="leadership/2019-2020-team/">2019–2020 Leadership</a></li><li><a href="leadership/2018-2019-leadership/">2018–2019 Leadership</a></li><li><a href="leadership/2017-2018-team/">2017–2018 Team</a></li></ul></details></li><li><details><summary>Our Robots</summary><ul><li><a href="robots/2026-solaris/">2026 – Solaris</a></li><li><a href="robots/2025-scylla/">2025 – Scylla</a></li><li><a href="robots/2024-siren/">2024 – Siren</a></li><li><a href="robots/selqet/">2023 – Selqet</a></li><li><a href="robots/2022-pandora/">2022 – Pandora</a></li><li><a href="robots/2021-game-design/">2021 – Game Design</a></li><li><a href="robots/2020-manticore/">2020 – Manticore</a></li><li><a href="robots/gemini/">2019 – Gemini</a></li><li><a href="robots/toothpick/">2018 – Señor Toothpick</a></li><li><a href="robots/guillotine/">2018 – Guillotine</a></li><li><a href="robots/kraken/">2017 – Kraken</a></li><li><a href="robots/lady-guinevere/">2016 – Lady Guinevere</a></li><li><a href="robots/cassie/">2015 – Cassie</a></li></ul></details></li><li><details><summary>Gallery</summary><ul><li><a href="gallery/2025-2026/">2025–2026</a></li><li><a href="gallery/2024-2025/">2024–2025</a></li><li><a href="gallery/2023-2024/">2023–2024</a></li><li><a href="gallery/2022-2023/">2022–2023</a></li><li><a href="gallery/2019-2020/">2019–2020</a></li><li><a href="gallery/2018-2019/">2018–2019</a></li><li><a href="gallery/2017-2018/">2017–2018</a></li><li><a href="gallery/2016-2017/">2016–2017</a></li><li><a href="gallery/animations/">Animations</a></li></ul></details></li><li><details><summary>News</summary><ul><li><a href="news/cri2025/">Chesapeake Robotics Icebreaker (2025)</a></li><li><a href="news/cunningham-park-steam-night/">Cunningham Park STEAM Night</a></li><li><a href="news/bunnybots-2024/">BunnyBots (2024)</a></li><li><a href="news/first-global/">FIRST Global</a></li><li><a href="news/bupper-bots/">Bupper Bots</a></li><li><a href="news/steam-outreach-lessons/">STEAM Outreach Lessons</a></li></ul></details></li><li><a href="contact/">Contact Us</a></li></ul>
 </nav></div></header>
 <main id="main" tabindex="-1">
 <section class="countdown" data-deadline="1799514000" aria-label="2027 Kickoff"><h2>2027 Kickoff Countdown</h2><div class="countdown-units" role="timer"><span class="countdown-unit"><strong data-countdown="days">--</strong><span class="countdown-label">days</span></span><span class="countdown-unit"><strong data-countdown="hours">--</strong><span class="countdown-label">hours</span></span><span class="countdown-unit"><strong data-countdown="minutes">--</strong><span class="countdown-label">minutes</span></span><span class="countdown-unit"><strong data-countdown="seconds">--</strong><span class="countdown-label">seconds</span></span></div><p class="countdown-date">Sat, Jan 9 · 12:00 PM EST</p></section>
@@ -71,14 +81,17 @@
 </div></section>
 
   <section id="solaris" aria-label="Explore Solaris">
-    <div class="stage">
-      <img src="assets/images/ZC3_0463.jpg" alt="Green rollers below the netted fuel hopper on Solaris">
-      <div class="controls"><a href="#pickup">01 Intake</a><a href="#storage">02 Hopper</a><a href="#field">03 Field</a></div>
+    <div class="stage" data-model="solaris.dat">
+      <img src="assets/images/ZC3_0463.jpg" alt="Solaris carrying fuel during a match">
+      <canvas aria-label="Interactive CAD model of Solaris"></canvas>
+      <div class="model-label"><small>Solaris · 2026</small><a href="#team">Skip tour ↓</a></div>
+      <div class="controls"><a href="#pickup">01 Intake</a><a href="#storage">02 Hopper</a><a href="#shooter">03 Shooter</a><a href="#drivetrain">04 Drive</a></div>
     </div>
     <div class="story">
-      <article id="pickup"><small>Solaris / 01</small><h2>Pick it up.</h2><p>Look just above the blue bumpers. Those green rollers pull fuel into Solaris as the driver sweeps across the field.</p></article>
-      <article id="storage"><small>Solaris / 02</small><h2>Keep it in.</h2><p>Every yellow ball is a piece of fuel. The hopper’s clear sides and black netting keep the load together through sharp turns.</p></article>
-      <article id="field"><small>Solaris / 03</small><h2>Time the run.</h2><p>In REBUILT, the hubs alternate between active and inactive. Our drive team has to decide when to collect fuel and when to get into position to score.</p><a class="cta" href="robots/2026-solaris/">Solaris page ↗</a></article>
+      <article id="pickup"><small>Solaris / 01</small><h2>Ground intake</h2><p>The green rollers reach over the bumper to collect fuel from the carpet. As Solaris drives forward, they guide each ball into the hopper.</p></article>
+      <article id="storage"><small>Solaris / 02</small><h2>Extendable hopper</h2><p>The hopper extends to make room for more fuel. Its clear panels keep the balls together as Solaris changes direction.</p></article>
+      <article id="shooter"><small>Solaris / 03</small><h2>Shooter</h2><p>The hopper feeds fuel into the spinning wheels at the back of Solaris. The wheels accelerate each ball toward the hub.</p></article>
+      <article id="drivetrain"><small>Solaris / 04</small><h2>Drivetrain</h2><p>Four swerve modules steer independently. Solaris can move sideways while keeping the shooter aimed at the hub.</p><a class="cta" href="robots/2026-solaris/">Solaris page ↗</a></article>
     </div>
   </section>
   <section id="team">
@@ -103,50 +116,5 @@
 <span>Gryphon Robotics &middot; George C. Marshall High School</span>
 <span>Fairfax County Public Schools is a tax-exempt, nonprofit organization &middot; <a href="mailto:firstteam5549@gmail.com">Contact us</a></span>
 </div></footer>
-<script>
-// Move the crop continuously between the centers of the three chapters.
-(() => {
-  const stage = document.querySelector('.stage');
-  const photo = stage.querySelector('img');
-  const chapters = [...document.querySelectorAll('.story article')];
-  const links = [...stage.querySelectorAll('.controls a')];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let frame, previous, position;
-  function schedule() {
-    if (!frame) frame = requestAnimationFrame(render);
-  }
-  function render(now) {
-    frame = 0;
-    const bounds = stage.getBoundingClientRect();
-    if (bounds.top > innerHeight || bounds.bottom < 0) return;
-    const middle = (innerHeight + (matchMedia('(max-width:850px)').matches ? bounds.height : 0)) / 2;
-    const centers = chapters.map(el => {
-      const box = el.getBoundingClientRect();
-      return box.top + box.height / 2;
-    });
-    const n = centers[1] > middle ? 0 : 1;
-    const target = n + Math.max(0, Math.min(1, (middle - centers[n]) / (centers[n+1] - centers[n])));
-    if (position === undefined || reduced.matches) position = target;
-    else position += (target-position) * (1-Math.exp(-Math.min(now-previous,80)/85));
-    previous = now;
-    if (Math.abs(target-position) > .0005) schedule();
-    else position = target;
-    const active = Math.round(position);
-    if (stage.dataset.step !== String(active)) {
-      stage.dataset.step = active;
-      links.forEach((link,i) => i === active ? link.setAttribute('aria-current','step') : link.removeAttribute('aria-current'));
-    }
-    const i = position < 1 ? 0 : 1;
-    const s = position-i, t = s*s*(3-2*s);
-    const mix = values => values[i]*(1-t) + values[i+1]*t;
-    const zoom = mix([1.85,1.6,1]);
-    photo.style.transform = 'translate3d('+mix([0,-3,0])+'%,'+mix([3.4,24,0])+'%,0) scale('+zoom+')';
-  }
-  addEventListener('scroll',schedule,{passive:true});
-  addEventListener('resize',schedule);
-  reduced.addEventListener('change',schedule);
-  schedule();
-})();
 
-</script>
 </body></html>
